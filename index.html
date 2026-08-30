@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+<body>
+
+    <!-- Bước 1: Hộp quà -->
+    <div id="step-1" class="step active">
+        <div class="gift-container" onclick="openGift()">
+            <div class="gift-box" id="giftBox">
+                <div class="lid-wrapper">
+                    <svg class="gift-svg" viewBox="0 0 200 80">
+                        <path d="M 20,40 Q 50,10 90,35 Q 50,55 20,40 Z" fill="#e86b8b" stroke="#7a243a" stroke-width="3"/>
+                        <path d="M 180,40 Q 150,10 110,35 Q 150,55 180,40 Z" fill="#e86b8b" stroke="#7a243a" stroke-width="3"/>
+                        <circle cx="100" cy="37" r="10" fill="#c93b62" stroke="#7a243a" stroke-width="3"/>
+                        <rect x="15" y="45" width="170" height="30" rx="6" fill="#f498af" stroke="#7a243a" stroke-width="3.5"/>
+                        <rect x="88" y="45" width="24" height="30" fill="#e86b8b" stroke="#7a243a" stroke-width="3"/>
+                    </svg>
+                </div>
+                <div class="body-wrapper">
+                    <svg class="gift-svg" viewBox="0 0 200 130">
+                        <rect x="25" y="0" width="150" height="120" rx="8" fill="#f498af" stroke="#7a243a" stroke-width="3.5"/>
+                        <rect x="88" y="0" width="24" height="120" fill="#e86b8b" stroke="#7a243a" stroke-width="3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <h2 class="title-text">For you</h2>
+        <p class="sub-text">(tap to open)</p>
+    </div>
+
+    <!-- Bước 2: Hoa rơi tràn màn hình -->
+    <div id="step-2" class="step">
+        <div id="rain-container"></div>
+    </div>
+
+    <!-- Bước 3: Thông điệp tình yêu & Ổ khóa -->
+    <div id="step-3" class="step">
+        <div class="message-card">
+            <h1 class="main-title">From me to you.</h1>
+            <p class="sub-title">Chúc mừng gái iu sinh nhật vui vẻ nha.</p>
+            <div class="quote-box">
+                <p>Chúc gái yêu tuổi mới ngày càng xinh đẹp, kiếm thật nhiều tiền mua ô tô cho tớ nha</p>
+                <p>From <span class="hl-red">Tanh</span>with <span class="hl-yellow">love</span>.</p>
+            </div>
+            
+            <!-- Ổ khóa bấm vào để nhập mã -->
+            <div class="lock-wrapper" onclick="goToPasskey()">
+                <div class="lock-icon">🔒</div>
+                <p class="sub-text">(Ấn vô đây nữa)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bước 4: Màn hình nhập Passkey -->
+    <div id="step-4" class="step">
+        <div class="passkey-container">
+            <div class="lock-circle">🔒</div>
+            <h2 id="passkey-status">Enter Passkey</h2>
+            
+            <!-- 4 Chấm chỉ số mật mã -->
+            <div class="dots-container">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <p id="error-msg" class="error-text"></p>
+
+            <!-- Bàn phím số -->
+            <div class="keypad">
+                <button onclick="pressKey('1')">1</button>
+                <button onclick="pressKey('2')">2</button>
+                <button onclick="pressKey('3')">3</button>
+                <button onclick="pressKey('4')">4</button>
+                <button onclick="pressKey('5')">5</button>
+                <button onclick="pressKey('6')">6</button>
+                <button onclick="pressKey('7')">7</button>
+                <button onclick="pressKey('8')">8</button>
+                <button onclick="pressKey('9')">9</button>
+                <button class="empty"></button>
+                <button onclick="pressKey('0')">0</button>
+                <button onclick="clearKey()" class="clear-btn">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bước 5: Màn hình Vòng hoa Loading -->
+    <div id="step-5" class="step">
+        <div class="loading-wrapper">
+            <div class="flower-ring" id="flowerRing"></div>
+            <p class="loading-text">LOADING</p>
+        </div>
+    </div>
+
+    <!-- Bước 6: Album ảnh kỷ niệm (Bạn tự thay đường dẫn ảnh) -->
+    <div id="step-6" class="step">
+        <div class="gallery-container">
+            <!-- Thay ảnh của bạn vào các thẻ img bên dưới -->
+            <div class="polaroid p1"><img src="images/anh (1).jpg" alt="Memory"><p>Ảnh</p></div>
+            <div class="polaroid p2"><img src="images/anh (2).jpg" alt="Memory"><p>kỉ</p></div>
+            <div class="polaroid p3"><img src="images/anh (3).jpg" alt="Memory"><p>niệm</p></div>
+            <div class="polaroid p4"><img src="images/anh (4).jpg" alt="Memory"><p>của</p></div>
+            <div class="polaroid p5"><img src="images/anh (5).jpg" alt="Memory"><p>Vy</p></div>
+            <div class="polaroid p6"><img src="images/anh (6).jpg" alt="Memory"><p>ngố</p></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

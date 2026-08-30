@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fceee3;
+    font-family: 'Caveat', cursive;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.step {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    position: absolute;
+    top: 0; left: 0;
+}
+
+.step.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- HỘP QUÀ & HOA RƠI --- */
+.gift-container { cursor: pointer; perspective: 1000px; }
+.gift-box { position: relative; width: 180px; height: 170px; }
+.lid-wrapper { position: absolute; top: 0; left: 0; width: 100%; z-index: 2; transform-origin: left bottom; transition: transform 0.8s; }
+.body-wrapper { position: absolute; top: 40px; left: 0; width: 100%; z-index: 1; }
+.gift-svg { width: 100%; height: auto; }
+.gift-box.open .lid-wrapper { transform: rotate(-110deg) translate(-30px, -40px); }
+.title-text { font-size: 3.2rem; color: #6b2d38; margin-top: 25px; }
+.sub-text { font-size: 1.5rem; color: #a0787a; }
+
+#rain-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; overflow: hidden; pointer-events: none; }
+.falling-rose { position: absolute; top: -150px; animation: smoothFall linear forwards; border-radius: 50%; }
+@keyframes smoothFall {
+    0% { top: -150px; opacity: 0; transform: scale(0.8) rotate(0deg); }
+    15% { opacity: 1; }
+    100% { top: var(--target-top); opacity: 1; transform: scale(1.15) rotate(var(--target-rotation)); }
+}
+
+/* --- TRANG THÔNG ĐIỆP & Ổ KHÓA --- */
+.message-card { text-align: center; color: #6b2d38; z-index: 10; }
+.main-title { font-size: 4rem; }
+.sub-title { font-size: 1.8rem; color: #8c505c; margin-bottom: 25px; }
+.quote-box { background: rgba(255, 255, 255, 0.75); padding: 25px 45px; border-radius: 20px; font-size: 2.2rem; line-height: 1.8; margin-bottom: 25px; }
+.hl-pink { background-color: #ffd1dc; padding: 0 8px; border-radius: 6px; }
+.hl-green { background-color: #d4edda; padding: 0 8px; border-radius: 6px; }
+.hl-red { background-color: #f8d7da; padding: 0 8px; border-radius: 6px; }
+.hl-yellow { background-color: #fff3cd; padding: 0 8px; border-radius: 6px; }
+
+.lock-wrapper { cursor: pointer; display: inline-block; animation: pulse 1.5s infinite; }
+.lock-icon { font-size: 3rem; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+/* --- BÀN PHÍM PASSKEY --- */
+.passkey-container { text-align: center; color: #6b2d38; }
+.lock-circle { font-size: 2.5rem; background: #fff0e6; width: 70px; height: 70px; line-height: 70px; border-radius: 50%; margin: 0 auto 15px; border: 2px solid #e8b8a6; }
+.passkey-container h2 { font-size: 2.8rem; margin-bottom: 15px; }
+
+.dots-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 10px; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #a8324a; background: transparent; transition: 0.2s; }
+.dot.filled { background: #a8324a; }
+.dot.unlocked { background: #28a745; border-color: #28a745; }
+
+.error-text { color: #d93838; font-family: 'Nunito', sans-serif; font-size: 0.9rem; height: 20px; margin-bottom: 15px; }
+
+.keypad { display: grid; grid-template-columns: repeat(3, 75px); gap: 15px; justify-content: center; }
+.keypad button {
+    width: 75px; height: 75px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.8);
+    font-family: 'Nunito', sans-serif; font-size: 1.5rem; color: #5a3d42; cursor: pointer; transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.keypad button:active { background: #e8b8a6; transform: scale(0.95); }
+.keypad .empty { background: transparent; box-shadow: none; pointer-events: none; }
+.keypad .clear-btn { font-size: 1rem; font-weight: 600; }
+
+/* --- VÒNG HOA LOADING --- */
+.loading-wrapper { text-align: center; }
+.flower-ring {
+    position: relative; width: 180px; height: 180px; margin: 0 auto 20px;
+    animation: spinRing 8s linear infinite;
+}
+.ring-flower {
+    position: absolute; width: 45px; height: 45px; object-fit: contain;
+}
+@keyframes spinRing { 100% { transform: rotate(360deg); } }
+.loading-text { font-family: 'Nunito', sans-serif; letter-spacing: 4px; color: #a0787a; font-size: 1.1rem; }
+
+/* --- GALLERY ALBUM ÁNH --- */
+.gallery-container {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 20px; max-width: 1000px; padding: 20px;
+}
+.polaroid {
+    background: white; padding: 10px 10px 25px 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    border-radius: 4px; text-align: center; transition: 0.3s; width: 200px;
+}
+.polaroid img { width: 100%; height: 220px; object-fit: cover; border-radius: 2px; }
+.polaroid p { font-size: 1.6rem; color: #6b2d38; margin-top: 8px; }
+
+/* Xoay góc ngẫu nhiên tạo phong cách ảnh dán tường */
+.p1 { transform: rotate(-5deg); }
+.p2 { transform: rotate(4deg); }
+.p3 { transform: rotate(-8deg); }
+.p4 { transform: rotate(6deg); }
+.p5 { transform: rotate(-3deg); }
+.p6 { transform: rotate(7deg); }
+.polaroid:hover { transform: scale(1.08) rotate(0deg); z-index: 10; }
+/* --- CẤU HÌNH DÀNH RIÊNG CHO IPHONE & IPAD --- */
+@media screen and (max-width: 768px) {
+    /* Tối ưu chữ bước 1 & 3 */
+    .title-text, .main-title {
+        font-size: 2.5rem !important;
+    }
+    .sub-title {
+        font-size: 1.3rem !important;
+    }
+    .quote-box {
+        padding: 20px 25px !important;
+        font-size: 1.6rem !important;
+        width: 90vw;
+    }
+
+    /* Tối ưu Bàn phím Passkey trên iPhone */
+    .keypad {
+        grid-template-columns: repeat(3, 65px) !important;
+        gap: 12px !important;
+    }
+    .keypad button {
+        width: 65px !important;
+        height: 65px !important;
+        font-size: 1.3rem !important;
+    }
+
+    /* Tối ưu Album ảnh Kỷ niệm hiển thị dạng cuộn mượt mà */
+    .gallery-container {
+        gap: 15px !important;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding-bottom: 50px;
+    }
+    .polaroid {
+        width: 140px !important;
+        padding: 8px 8px 18px 8px !important;
+    }
+    .polaroid img {
+        height: 150px !important;
+    }
+    .polaroid p {
+        font-size: 1.2rem !important;
+    }
+}
